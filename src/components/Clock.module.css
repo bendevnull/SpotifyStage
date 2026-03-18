@@ -1,0 +1,55 @@
+/* variable for clock size control */
+:root {
+  --clock-size: 3.7rem;
+  --clock-ampm-size: calc(var(--clock-size) * 0.7);
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  color: var(--color-text-muted);
+  line-height: 1;
+}
+
+.time {
+  font-size: var(--clock-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.digit {
+  display: inline-block;
+}
+
+.colon {
+  display: inline-block;
+  margin: 0 0.02em;
+}
+
+.ampm {
+  font-size: var(--clock-ampm-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Per-digit fade animations */
+@keyframes charFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes charFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.charOut {
+  animation: charFadeOut 1.5s ease forwards;
+}
+
+.charIn {
+  animation: charFadeIn 1s ease forwards;
+}

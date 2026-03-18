@@ -1,0 +1,37 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  padding: 0.3em;
+  border-radius: 50%;
+  transition: color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn:active {
+  transform: scale(0.9);
+}
+
+.btn.primary {
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  color: var(--color-text-primary);
+}
+
+.btn.primary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}

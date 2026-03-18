@@ -1,0 +1,160 @@
+.root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-left: 8vw;
+  padding-right: 6vw;
+  max-width: 1400px;
+}
+
+.card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  min-width: 0;
+  flex: 1;
+}
+
+.progressWrap {
+  max-width: 640px;
+}
+
+/* Idle / nothing playing */
+.idleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.idle {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  margin: 0;
+}
+
+.idleSub {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Error banner */
+.errorBanner {
+  position: fixed;
+  bottom: 1.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(220, 53, 69, 0.85);
+  color: #fff;
+  padding: 0.6em 1.4em;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+/* Top-right overlay */
+.overlay {
+  position: fixed;
+  top: 1.75em;
+  right: 5em;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6em;
+}
+
+/* Settings button fades out when not hovered */
+.overlay .settingsBtn {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.overlay:hover .settingsBtn,
+.overlayOpen .settingsBtn {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.settingsBtn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 1.4rem;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, opacity 0.25s;
+}
+
+.settingsBtn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+/* Settings panel — smooth expand/collapse pushes clock up */
+.settingsPanelWrap {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.28s ease, opacity 0.2s ease;
+}
+
+.settingsPanelOpen {
+  max-height: 500px;
+  opacity: 1;
+  transition: max-height 0.28s ease, opacity 0.22s ease 0.04s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pushUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+
+/* Bottom bar — logo left, clock right */
+.bottomBar {
+  position: fixed;
+  bottom: 5em;
+  left: 5em;
+  right: 5em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+  color: var(--color-text-muted);
+}
+
+.bottomBar svg {
+  width: var(--clock-size);
+  height: var(--clock-size);
+  display: block;
+}
